@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:latest
+    restart: always
+    environment:
+        POSTGRES_DB: advert_db
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: 1589
+    ports:
+        - "5432:5432"
+
+  app: 
+    restart: unless-stopped
+    build:
+        context: .
+    command: python ./server.py
+    ports:
+        - "5000:5000"
+    depends_on:
+        - db
+    environment:
+        POSTGRES_HOST: db
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: 1589
+        POSTGRES_DB_NAME: advert_db
+        POSTGRES_PORT: 5432
+
